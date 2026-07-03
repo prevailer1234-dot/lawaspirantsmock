@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>Law Aspirant Mock Examination</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="sticky exam-header-bar">
+    <div>
+      <strong>Law Aspirant Mock Examination</strong>
+      <div class="header-subtitle">Candidate: <%= (username || '').toUpperCase() %></div>
+    </div>
+    <div class="timer-panel">
+      <span>Global Time</span>
+      <strong id="global-timer" class="timer">20:00</strong>
+    </div>
+    <% var effectiveStatus = (typeof userStatus !== 'undefined' ? userStatus : 'Not Started'); %>
+    <% if (effectiveStatus === 'Completed') { %>
+      <div class="history-button-wrapper">
+        <a href="/history" class="button history-btn">History</a>
+      </div>
+    <% } %>
+  </header>
+
+  <main class="container exam-layout">
+    <section class="panel left-panel">
+      <div class="subject-tabs">
+        <button class="tab-btn active" data-subject="english">USE OF ENGLISH</button>
+        <button class="tab-btn" data-subject="literature">LITERATURE</button>
+        <button class="tab-btn" data-subject="government">GOVERNMENT</button>
+        <button class="tab-btn" data-subject="crs">CRS</button>
+      </div>
+      <div class="shuffle-action">
+        <button id="shuffle-btn" class="button btn-secondary" type="button">Shuffle Subject Questions</button>
+        <button id="shuffle-options-btn" class="button btn-secondary" type="button">Shuffle Options</button>
+      </div>
+
+      <div class="subject-content">
+        <% const subs = ['english','literature','government','crs']; %>
+        <% subs.forEach(function(subject){ %>
+          <article class="subject-panel <%= subject === 'english' ? 'active' : '' %>" data-subject="<%= subject %>">
+            <div class="question-card">
+              <div class="question-card-header">
+                <div>
+                  <div class="section-tag"><%= subject === 'english' ? 'Use of English' : subject === 'literature' ? 'Literature' : subject === 'government' ? 'Government' : 'CRS' %></div>
+                  <div class="question-title">Question <span class="current-question-number">1</span> of <span class="total-questions">0</span></div>
+                </div>
+                <div class="timer-blocks">
+                  <div class="timer-badge">
+                    <span>Section Time</span>
+                    <strong id="timer-<%= subject %>" class="subject-timer">05:00</strong>
+                  </div>
+                  <!-- Per-question timer removed; only section timer remains -->
+                </div>
+              </div>
+                <div class="question-card-body">
+                <% if (subject === 'english') { %>
+                  <% const englishQuestions = [
+                    {
+                      prompt: 'Find the synonym of the word in italics "The old professor\'s lectures were notoriously prolix, driving even the most dedicated students to distraction."',
+                      choices: ['pithy','redundant','sententious','concise'],
+                      name: 'q1'
+                    },
+                    {
+                      prompt: 'Find the antonym for the word in italics "Despite his father\'s stern warnings, the young boy remained completely incorrigible."',
+                      choices: ['inveterate','unreformable','tractable','hardened'],
+                      name: 'q2'
+                    },
+                    {
+                      prompt: 'While trying to solve the family crisis, the oldest son accidentally opened a Pandora\'s box.',
+                      choices: ['discovered a hidden treasure','solved a long-standing mystery','initiated a cascade of unforeseen troubles','exposed a well-kept secret'],
+                      name: 'q3'
+                    },
+                    {
+                      prompt: 'Had the invigilator noticed the candidate\'s micro-chips earlier, the entire center\'s results wouldn\'t have been withheld.',
+                      choices: ['The invigilator noticed the chips early, saving the center\'s results.', 'The center\'s results were saved because the invigilator acted late.', 'The invigilator did not notice the chips early, so the results were withheld.', 'The results were withheld despite the invigilator noticing the chips early.'],
+                      name: 'q4'
+                    },
+                    {
+                      prompt: 'A galaxy of brilliant scholars, together with the Vice-Chancellor and his principal officers, _______ present at the convocation ground.',
+                      choices: ['are','were','is','have been'],
+                      name: 'q5'
+                    },
+                    {
+                      prompt: 'The suspect denied _______ anywhere near the vicinity of the commercial bank on the night of the heist.',
+                      choices: ['to be','having been','to have been','being been'],
+                      name: 'q6'
+                    },
+                    {
+                      prompt: 'The prize belongs to whomever the panel of judges _______ has demonstrated the most exceptional academic prowess.',
+                      choices: ['deems','deem','deemed','is deeming'],
+                      name: 'q7'
+                    },
+                    {
+                      prompt: 'The university senate decided to _______ the controversial new dress code policy until further consultations were concluded.',
+                      choices: ['hold up','hold over','hold out','hold off'],
+                      name: 'q8'
+                    },
+                    {
+                      prompt: 'It is imperative that the national grid _______ fully functional before the manufacturing sector collapses entirely.',
+                      choices: ['becomes','become','became','should become'],
+                      name: 'q9'
+                    },
+                    {
+                      prompt: 'If the legal team _______ the cross-examination of the star witness more thoroughly yesterday, they _______ the case today.',
+                      choices: ['handled / would win','had handled / would have won','had handled / would win','handled / would have won'],
+                      name: 'q10'
+                    },
+                    {
+                      prompt: 'Which of the following options contains the exact same vowel sound as the one represented in the word plaid?',
+                      choices: ['glade','platitude','played','plait'],
+                      name: 'q11'
+                    },
+                    {
+                      prompt: 'Identify the option that contains the consonant sound represented in the word phthisis.',
+                      choices: ['physics','thing','tight','pressure'],
+                      name: 'q12'
+                    },
+                    {
+                      prompt: 'Which of the following words is a perfect homophone of the word choir?',
+                      choices: ['chore','quire','core','coarse'],
+                      name: 'q13'
+                    },
+                    {
+                      prompt: 'Choose the option that has the correct primary stress pattern for the word contribute.',
+                      choices: ['CON-tri-bute','con-TRI-bute','con-tri-BUTE','All syllables receive equal stress'],
+                      name: 'q14'
+                    },
+                    {
+                      prompt: 'THE GOVERNOR commissioned the ultra-modern hospital project on Tuesday.',
+                      choices: ['Did the Governor flag off the ultra-modern hospital project on Tuesday?','Did the Minister commission the ultra-modern hospital project on Tuesday?','Did the Governor commission the old school project on Tuesday?','Did the Governor commission the ultra-modern hospital project on Friday?'],
+                      name: 'q15'
+                    }
+                  ]; %>
+                  <form class="subject-form english-form" data-subject="english">
+                    <% englishQuestions.forEach(function(question, index){ %>
+                      <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                        <div class="question-progress">Question <%= index + 1 %> of <%= englishQuestions.length %></div>
+                        <p class="question-text"><%= question.prompt %></p>
+                        <div class="options">
+                          <% ['A', 'B', 'C', 'D'].forEach(function(letter, choiceIndex){ %>
+                            <label class="mcq-option">
+                              <input type="radio" name="<%= question.name %>" value="<%= letter %>" />
+                              <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                            </label>
+                          <% }); %>
+                        </div>
+                        <div class="question-actions">
+                          <% if (index > 0) { %>
+                            <button type="button" class="prev-btn">Previous</button>
+                          <% } %>
+                          <% if (index < englishQuestions.length - 1) { %>
+                            <button type="button" class="next-btn">Next</button>
+                          <% } %>
+                        </div>
+                      </div>
+                    <% }); %>
+                  </form>
+                <% } else { %>
+                  <% if (subject === 'literature') { %>
+                    <% const literatureQuestions = [
+                      { prompt: '“The heavy, sulfurous air hung over the silent battlefield, thick with the unuttered recriminations of the dead.” The dominant device is:', choices: ['Chiasmus','Pathetic Fallacy','Hypallage','Zeugma'], name: 'q16' },
+                      { prompt: 'A dramatic performance...an unedited, chaotic flow of consciousness is an example of:', choices: ['Soliloquy','Dramatic Monologue','Interior Monologue','Aside'], name: 'q17' },
+                      { prompt: 'A highly structured poem with six 6-line stanzas + 3-line envoy and rotating line-end words is a:', choices: ['Villanelle','Sestina','Rondeau','Triolet'], name: 'q18' },
+                      { prompt: 'Character plans wedding unaware fiancé was killed — audience experiences:', choices: ['Structural Irony','Situational Irony','Dramatic Irony','Cosmic Irony'], name: 'q19' },
+                      { prompt: 'A morally static character with a single trait who catalyzes the protagonist is a:', choices: ['Round Character','Stock Foil','Caricature','Kinetic Flat Character'], name: 'q20' },
+                      { prompt: 'The phase where the protagonistâ\u20ac\x99s fortunes irreversibly turn to ruin after crisis is called:', choices: ['Peripeteia','Anagnorisis','Catastrophe','Denouement'], name: 'q21' },
+                      { prompt: 'A prose mock-heroic elevating trivial events to savage politics is:', choices: ['Menippean Satire','Horatian Satire','Juvenalian Satire','Burlesque'], name: 'q22' },
+                      { prompt: 'A line of four feet, each two unstressed then one stressed, is:', choices: ['Dactylic Tetrameter','Anapestic Tetrameter','Amphibrachic Trimeter','Trochaic Tetrameter'], name: 'q23' },
+                      { prompt: '"He closed his eyes and drifted off into the loud, crashing silence of the deep ocean." The trope is:', choices: ['Synesthesia','Oxymoron','Antithesis','Paradox'], name: 'q24' },
+                      { prompt: 'A sonnet with abab bcbc cdcd ee rhyme scheme is a:', choices: ['Petrarchan Sonnet','Spenserian Sonnet','Miltonic Sonnet','Shakespearean Sonnet'], name: 'q25' },
+                      { prompt: 'Text containing two mutually exclusive contradictory meanings is an example of:', choices: ['Paradox','Antithesis','Aporia','Oxymoron'], name: 'q26' },
+                      { prompt: 'Sudden recognition by tragic hero of their error is known as:', choices: ['Hamartia','Hubris','Anagnorisis','Peripeteia'], name: 'q27' }
+                    ]; %>
+                    <form class="subject-form literature-form" data-subject="literature">
+                      <% literatureQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= literatureQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A','B','C','D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="literature_<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < literatureQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else if (subject === 'government') { %>
+                    <% const governmentQuestions = [
+                      { prompt: 'When legal sovereignty and political sovereignty clash in a constitutional crisis within a modern state, the final resolution is ultimately determined by the repository of:', choices: ['De jure sovereignty','Popular sovereignty','Titular sovereignty','De facto sovereignty'], name: 'q28' },
+                      { prompt: 'A major structural vulnerability inherent in a highly decentralized confederation is the lack of:', choices: ['Component regional governments','A codified constitutional document','Concurrent legislative powers','Direct jurisdictional authority over individual citizens'], name: 'q29' },
+                      { prompt: 'In a classic Westminster model, a minister must resign immediately if:', choices: ['Their party loses a local election','The Head of State criticizes an executive decision','A major administrative failure occurs in their department','They vote for a private member\'s bill'], name: 'q30' },
+                      { prompt: 'The political philosophy positing the state must be smashed during a proletarian revolution is:', choices: ['Democratic Socialism','Syndicalism','Marxist-Leninism','Fascism'], name: 'q31' },
+                      { prompt: 'Which electoral system eliminates wasted votes by ranking candidates and transferring surplus votes?', choices: ['Alternative Vote System','Single Transferable Vote','Party List System','Cumulative Vote System'], name: 'q32' },
+                      { prompt: 'To insulate senior civil servants from partisan manipulation, states establish an independent:', choices: ['Administrative Staff College','Civil Service Commission','Ombudsman','Ministry of Establishments'], name: 'q33' },
+                      { prompt: 'In the Hausa-Fulani Emirate, the official managing internal security and the capital was the:', choices: ['Galadima','Sarkin Yaki','Madawaki','Waziri'], name: 'q34' },
+                      { prompt: 'The Native Authority under Indirect Rule faced legitimacy crises because it:', choices: ['Undermined Islamic courts','Merged distinct kingdoms','Invested autocratic powers in artificial rulers','Eliminated traditional land tenure'], name: 'q35' },
+                      { prompt: 'The Richards Constitution\'s fundamental flaw was that it:', choices: ['Failed to grant adult suffrage to women','Introduced regionalism without legislative autonomy','Retained an all-European Executive Council','Provided for a bicameral centre legislature'], name: 'q36' },
+                      { prompt: 'Under the 1963 Republican Constitution, ultimate authority to interpret the constitution lay with the:', choices: ['Judicial Committee of the Privy Council','Supreme Court of Nigeria','High Court of Parliament','Federal Court of Appeal'], name: 'q37' },
+                      { prompt: 'Murtala-Obasanjo\'s foreign policy (1975–1979) was characterized by:', choices: ['A shift to economic diplomacy','Aggressive anti-colonial interventionism in Southern Africa','Total alignment with the Western bloc','Abandonment of the Non-Aligned Movement'], name: 'q38' },
+                      { prompt: 'UN Charter amendments require ratification including:', choices: ['A majority of the Economic and Social Council','All fifteen Security Council members','All five permanent Security Council members','A unanimous ICJ vote'], name: 'q39' }
+                    ]; %>
+                    <form class="subject-form government-form" data-subject="government">
+                      <% governmentQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= governmentQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A','B','C','D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="government_<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < governmentQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else if (subject === 'crs') { %>
+                    <% const crsQuestions = [
+                      {
+                        prompt: 'According to the Genesis account of Joseph\'s ultimate elevation in Egypt, Pharaoh bestowed upon him a specific Egyptian name to reflect his new status. What was this name?',
+                        choices: ['Potipherah', 'Zaphenath-paneah', 'Asenath', 'Abimelech'],
+                        name: 'crs_q40'
+                      },
+                      {
+                        prompt: 'Following the miraculous crossing of the Jordan River under Joshua\'s leadership, twelve stones were taken from the middle of the riverbed. At which specific location did Joshua set up these stones as a permanent national monument?',
+                        choices: ['Shittim', 'Gilgal', 'Bethel', 'Jericho'],
+                        name: 'crs_q41'
+                      },
+                      {
+                        prompt: 'In the narrative of the division of the kingdom of Israel, King Rehoboam rejected the advice of the elders and accepted the counsel of his peers. What was the exact metaphorical boast he made to the disgruntled northern tribes at Shechem?',
+                        choices: ['My father made your yoke heavy, but I will break your yoke entirely.', 'My little finger shall be thicker than my father\'s loins.', 'My father chastised you with whips, but I will chastise you with iron rods.', 'My glory shall overshadow the glory of Solomon my father.'],
+                        name: 'crs_q42'
+                      },
+                      {
+                        prompt: 'Following David\'s census sin, which brought a severe pestilence upon Israel, the prophet Gad directed him to build an altar to the Lord. On whose specific threshing floor did David build this altar to halt the plague?',
+                        choices: ['Araunah the Jebusite', 'Ahimelech the Hittite', 'Hiram of Tyre', 'Obed-edom the Gittite'],
+                        name: 'crs_q43'
+                      },
+                      {
+                        prompt: 'During King Josiah\'s extensive religious reforms in Judah, a long-lost copy of the Book of the Law was discovered in the house of the Lord. Who was the high priest who discovered this book and handed it over to Shaphan the scribe?',
+                        choices: ['Hilkiah', 'Zadok', 'Abiathar', 'Jehoiada'],
+                        name: 'crs_q44'
+                      },
+                      {
+                        prompt: 'In the book of Amos, the prophet confronted the corrupt religious establishment at a specific royal sanctuary where he was explicitly ordered by the priest Amaziah to flee back to the land of Judah and stop prophesying. Where was this sanctuary?',
+                        choices: ['Gilgal', 'Dan', 'Bethel', 'Beersheba'],
+                        name: 'crs_q45'
+                      },
+                      {
+                        prompt: 'In the Synoptic Gospels\' account of the temptation of Jesus, when Satan urged Jesus to command stones to become bread, Jesus countered by quoting a specific scripture from the Old Testament. What was the exact text He cited?',
+                        choices: ['Man shall not live by bread alone, but by every word that proceeds out of the mouth of God.', 'The Lord your God shall you fear, and him only shall you serve.', 'You shall not put the Lord your God to the test.', 'He gave them bread from heaven to eat.'],
+                        name: 'crs_q46'
+                      },
+                      {
+                        prompt: 'During the Sanhedrin trial of Jesus, the High Priest charged Him with blasphemy and rent his clothes. Who was the specific officiating High Priest who presided over this trial?',
+                        choices: ['Annas', 'Caiaphas', 'Ananias', 'Archelaus'],
+                        name: 'crs_q47'
+                      },
+                      {
+                        prompt: 'In the Acts of the Apostles, following the intense persecution that arose after the martyrdom of Stephen, the believers were scattered. Who was the specific disciple that traveled down to the city of Samaria and initiated a highly successful evangelistic campaign there?',
+                        choices: ['Peter', 'John', 'Philip', 'Barnabas'],
+                        name: 'crs_q48'
+                      },
+                      {
+                        prompt: 'During the historic Jerusalem Council, a major theological consensus was reached regarding Gentile converts. The council issued a pastoral letter commanding them to abstain from four specific things. Which of the following is included in that explicit list?',
+                        choices: ['Ascetic fasting, worship of angels, circumcision, and wine', 'Things sacrificed to idols, blood, things strangled, and sexual immorality', 'Sabbath-breaking, unwashed hands, non-kosher meats, and pride', 'Blasphemy, contact with dead bodies, dynamic swearing, and theft'],
+                        name: 'crs_q49'
+                      },
+                      {
+                        prompt: 'In his theological treatise to the Galatians, Paul defends his apostolic authority by stating that after his dramatic conversion on the Damascus road, he did not immediately consult with flesh and blood, nor did he go to Jerusalem. Instead, he went away into which specific region?',
+                        choices: ['Tarsus', 'Arabia', 'Antioch', 'Ephesus'],
+                        name: 'crs_q50'
+                      }
+                    ]; %>
+                    <form class="subject-form crs-form" data-subject="crs">
+                      <% crsQuestions.forEach(function(question, index){ %>
+                        <div class="mcq-question <%= index === 0 ? 'active' : '' %>" data-index="<%= index %>">
+                          <div class="question-progress">Question <%= index + 1 %> of <%= crsQuestions.length %></div>
+                          <p class="question-text"><%= question.prompt %></p>
+                          <div class="options">
+                            <% ['A', 'B', 'C', 'D'].forEach(function(letter, choiceIndex){ %>
+                              <label class="mcq-option">
+                                <input type="radio" name="<%= question.name %>" value="<%= letter %>" />
+                                <span><strong><%= letter %>.</strong> <%= question.choices[choiceIndex] %></span>
+                              </label>
+                            <% }); %>
+                          </div>
+                          <div class="question-actions">
+                            <% if (index > 0) { %>
+                              <button type="button" class="prev-btn">Previous</button>
+                            <% } %>
+                            <% if (index < crsQuestions.length - 1) { %>
+                              <button type="button" class="next-btn">Next</button>
+                            <% } %>
+                          </div>
+                        </div>
+                      <% }); %>
+                    </form>
+                  <% } else { %>
+                    <form class="subject-form" data-subject="<%= subject %>">
+                      <label>Question 1</label>
+                      <input name="<%= subject %>_q1" placeholder="Answer question 1" autocomplete="off" />
+                      <label>Question 2</label>
+                      <input name="<%= subject %>_q2" placeholder="Answer question 2" autocomplete="off" />
+                    </form>
+                  <% } %>
+                <% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div class="review-box">
+        <div class="review-header">
+          <div>
+            <h3>Section progress</h3>
+            <p id="answer-count">0/<span id="answer-total">0</span> Answered</p>
+          </div>
+        </div>
+        <div id="question-palette" class="question-palette"></div>
+      </div>
+      <div class="status-card">
+        <h3>Exam Status</h3>
+        <div class="status-row"><span>Total Time</span><span id="status-global">20:00</span></div>
+        <div class="status-row"><span>Active Section</span><span id="status-subject">English</span></div>
+        <ul id="section-status" class="status-list"></ul>
+      </div>
+      <div class="exam-help">
+        <p>Progress updates automatically as you answer questions.</p>
+        <p>Submit anytime when you are done.</p>
+      </div>
+      <div class="submit-card">
+        <button type="button" id="submit-all-btn" class="submit-btn">Submit Exam</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="score-modal" class="score-modal" style="display:none;">
+    <div class="score-modal-content">
+      <h2>Exam Submitted</h2>
+      <p>Your total score is</p>
+      <p id="final-score" class="final-score"></p>
+      <p id="final-percent" class="final-percent"></p>
+      <button id="go-review-btn" class="submit-btn">View Review</button>
+    </div>
+  </div>
+
+  <script>
+    window.SESSION = {
+      global_start_time: <%= global_start_time || 'null' %>,
+      subjects: <%- JSON.stringify(subjects || {}) %>,
+      username: '<%= username %>',
+      activeSubject: '<%= (typeof active_subject !== "undefined" ? active_subject : "english") %>'
+    };
+  </script>
+  <script src="/exam.js"></script>
+</body>
+</html>

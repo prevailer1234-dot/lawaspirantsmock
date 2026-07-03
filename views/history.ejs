@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html data-disable-zoom>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no" />
+  <title>History</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1>Exam History</h1>
+        <p class="subtitle">Review your completed exam answers, corrections and explanations.</p>
+      </div>
+      <div class="grade-summary">
+        <div class="summary-chip"><span>Status</span><strong><%= user.status %></strong></div>
+        <div class="summary-chip"><span>Score</span><strong><%= user.score === null ? 'No Score yet' : user.score %></strong></div>
+        <div class="summary-chip"><span>Grade</span><strong><%= typeof grade !== 'undefined' ? grade : 'Not graded' %></strong></div>
+        <div class="summary-chip"><span>English</span><strong><%= (subjectResults && subjectResults.english) ? (subjectResults.english.correct + ' / ' + subjectResults.english.total) : '0 / 15' %></strong>
+          <small><%= subjectResults && subjectResults.english ? (subjectResults.english.percent + '% - ' + subjectResults.english.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>Literature</span><strong><%= (subjectResults && subjectResults.literature) ? (subjectResults.literature.correct + ' / ' + subjectResults.literature.total) : '0 / 12' %></strong>
+          <small><%= subjectResults && subjectResults.literature ? (subjectResults.literature.percent + '% - ' + subjectResults.literature.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>Government</span><strong><%= (subjectResults && subjectResults.government) ? (subjectResults.government.correct + ' / ' + subjectResults.government.total) : '0 / 12' %></strong>
+          <small><%= subjectResults && subjectResults.government ? (subjectResults.government.percent + '% - ' + subjectResults.government.grade) : '' %></small>
+        </div>
+        <div class="summary-chip"><span>CRS</span><strong><%= (subjectResults && subjectResults.crs) ? (subjectResults.crs.correct + ' / ' + subjectResults.crs.total) : '0 / 11' %></strong>
+          <small><%= subjectResults && subjectResults.crs ? (subjectResults.crs.percent + '% - ' + subjectResults.crs.grade) : '' %></small>
+        </div>
+      </div>
+    </div>
+
+    <% const englishQuestions = {
+      q1: 'Find the synonym of the word in italics "The old professor\'s lectures were notoriously prolix, driving even the most dedicated students to distraction."',
+      q2: 'Find the antonym for the word in italics "Despite his father\'s stern warnings, the young boy remained completely incorrigible."',
+      q3: 'While trying to solve the family crisis, the oldest son accidentally opened a Pandora\'s box.',
+      q4: 'Had the invigilator noticed the candidate\'s micro-chips earlier, the entire center\'s results wouldn\'t have been withheld.',
+      q5: 'A galaxy of brilliant scholars, together with the Vice-Chancellor and his principal officers, _______ present at the convocation ground.',
+      q6: 'The suspect denied _______ anywhere near the vicinity of the commercial bank on the night of the heist.',
+      q7: 'The prize belongs to whomever the panel of judges _______ has demonstrated the most exceptional academic prowess.',
+      q8: 'The university senate decided to _______ the controversial new dress code policy until further consultations were concluded.',
+      q9: 'It is imperative that the national grid _______ fully functional before the manufacturing sector collapses entirely.',
+      q10: 'If the legal team _______ the cross-examination of the star witness more thoroughly yesterday, they _______ the case today.',
+      q11: 'Which of the following options contains the exact same vowel sound as the one represented in the word plaid?',
+      q12: 'Identify the option that contains the consonant sound represented in the word phthisis.',
+      q13: 'Which of the following words is a perfect homophone of the word choir?',
+      q14: 'Choose the option that has the correct primary stress pattern for the word contribute.',
+      q15: 'THE GOVERNOR commissioned the ultra-modern hospital project on Tuesday.'
+    };
+    const correctAnswers = {
+      q1: 'B', q2: 'C', q3: 'C', q4: 'C', q5: 'C', q6: 'B', q7: 'A', q8: 'B', q9: 'B', q10: 'C', q11: 'B', q12: 'C', q13: 'B', q14: 'B', q15: 'B'
+    };
+    const explanations = {
+      q1: 'Prolix means verbose or wordy, so the synonym is redundant.',
+      q2: 'Incorrigible means unable to be corrected or reformed, so the antonym is tractable.',
+      q3: 'Opening Pandora\'s box means initiating a cascade of unforeseen troubles.',
+      q4: 'The sentence is a third conditional, and the correct interpretation is that the invigilator did not notice the chips early, so the results were withheld.',
+      q5: 'A galaxy of scholars is a collective noun that takes the plural verb were.',
+      q6: 'The correct form is having been near the location.',
+      q7: 'The panel of judges is plural only in meaning; the verb with whomever is singular: deems.',
+      q8: 'Hold off is the correct phrasal verb for delaying the policy.',
+      q9: 'The subjunctive form become is required after it is imperative that.',
+      q10: 'This is a mixed conditional; the correct form is had handled / would have won.',
+      q11: 'The vowel sound in plaid matches the sound in glade.',
+      q12: 'The consonant sound in phthisis is the /θ/ sound represented by thing.',
+      q13: 'Choir is a homophone of quire.',
+      q14: 'CON-tri-bute is the correct primary stress pattern for contribute.',
+      q15: 'The reported question requires the same subject and past time marker, so the correct tag is the one with Friday being wrong.'
+    };
+    const literatureQuestions = {
+      q16: '“The heavy, sulfurous air hung over the silent battlefield, thick with the unuttered recriminations of the dead.” The dominant device is:',
+      q17: 'A dramatic performance where a character expresses chaotic stream-of-consciousness thoughts alone on stage is an example of:',
+      q18: 'A highly structured poem of six six-line stanzas and a three-line envoy with rotating line-end words is a:',
+      q19: 'A character planning their wedding while the audience knows the fiancé is dead produces:',
+      q20: 'A morally static character with a single predictable trait who catalyzes the protagonist is a:',
+      q21: 'The phase where the protagonist\'s fortunes take an irreversible turn to ruin after the crisis is:',
+      q22: 'A mock-heroic prose that elevates trivial events to savage political targets is called:',
+      q23: 'A line of poetry with four feet, each foot two unstressed then one stressed syllable, is:',
+      q24: '"He closed his eyes and drifted off into the loud, crashing silence of the deep ocean." The dominant trope is:',
+      q25: 'A sonnet with rhyme scheme abab bcbc cdcd ee is a:',
+      q26: 'A text containing two mutually exclusive contradictory meanings that destabilize interpretation is an example of:',
+      q27: 'Sudden recognition or discovery by the tragic hero of their true situation is termed:'
+    };
+    const literatureAnswers = {
+      q16: 'C', q17: 'C', q18: 'B', q19: 'C', q20: 'D', q21: 'A', q22: 'D', q23: 'B', q24: 'B', q25: 'B', q26: 'C', q27: 'C'
+    };
+    const literatureExplanations = {
+      q16: 'Hypallage (transferred epithet) assigns an adjective to a noun other than the thing it logically qualifies.',
+      q17: 'Interior monologue presents an unedited stream-of-consciousness inner speech.',
+      q18: 'A sestina uses rotating line-ending words across six stanzas plus an envoy.',
+      q19: 'Dramatic irony occurs when the audience knows crucial information that the character lacks.',
+      q20: 'A kinetic flat character remains one-dimensional but acts to push the protagonist\'s development.',
+      q21: 'Peripeteia is the reversal of fortune marking the tragic turn.',
+      q22: 'Burlesque mockingly elevates trivial subjects to heroic style to satirize them.',
+      q23: 'Anapestic tetrameter has feet of two unstressed followed by a stressed syllable.',
+      q24: '"Crashing silence" is an oxymoron pairing contradictory terms.',
+      q25: 'The Spenserian sonnet uses the interlocking abab bcbc cdcd ee pattern.',
+      q26: 'Aporia denotes an irresolvable impasse or paradoxical contradiction in interpretation.',
+      q27: 'Anagnorisis is the moment of recognition in classical tragedy.'
+    };
+    const governmentQuestions = {
+      q28: 'When legal sovereignty and political sovereignty clash in a constitutional crisis the final resolution is determined by the repository of:',
+      q29: 'A major structural vulnerability in a highly decentralized confederation is the lack of:',
+      q30: 'In a Westminster model a minister must resign immediately if:',
+      q31: 'The political philosophy positing the state must be smashed during a proletarian revolution is:',
+      q32: 'Which electoral system eliminates wasted votes by ranking candidates and transferring surplus votes?',
+      q33: 'To insulate senior civil servants from partisan manipulation states establish an independent:',
+      q34: 'In the Hausa-Fulani Emirate the official managing internal security and the capital was the:',
+      q35: 'The Native Authority under Indirect Rule faced legitimacy crises because it:',
+      q36: 'The Richards Constitution\'s fundamental flaw was that it:',
+      q37: 'Under the 1963 Republican Constitution ultimate authority to interpret the constitution lay with the:',
+      q38: 'Murtala-Obasanjo\'s foreign policy (1975–1979) was characterized by:',
+      q39: 'UN Charter amendments require ratification including:'
+    };
+    const governmentAnswers = {
+      q28: 'D', q29: 'D', q30: 'C', q31: 'C', q32: 'B', q33: 'B', q34: 'A', q35: 'C', q36: 'B', q37: 'B', q38: 'B', q39: 'C'
+    };
+    const governmentExplanations = {
+      q28: 'De facto sovereignty refers to the practical ability to enforce control and compliance.',
+      q29: 'Confederations typically lack direct jurisdictional authority over individual citizens.',
+      q30: 'Ministerial responsibility holds ministers accountable for departmental administrative failures.',
+      q31: 'Marxist-Leninism describes smashing the bourgeois state to install a proletarian dictatorship.',
+      q32: 'STV redistributes surplus and eliminated wasted votes via transferable preferences.',
+      q33: 'A Civil Service Commission preserves merit-based appointments and insulation from politics.',
+      q34: 'The Galadima traditionally managed internal security and administration of the capital.',
+      q35: 'Warrant Chiefs concentrated executive, judicial, and legislative powers in artificial rulers.',
+      q36: 'The Richards Constitution introduced regional councils but withheld real legislative autonomy.',
+      q37: 'The 1963 Constitution made the Supreme Court of Nigeria the final authority.',
+      q38: 'The era was marked by activist anti-colonial interventionism in Southern Africa.',
+      q39: 'Article 108 requires concurrence of all five permanent Security Council members for amendments.'
+    };
+    const crsQuestions = {
+      crs_q40: "According to the Genesis account of Joseph's ultimate elevation in Egypt, Pharaoh bestowed upon him a specific Egyptian name to reflect his new status. What was this name?",
+      crs_q41: "Following the miraculous crossing of the Jordan River under Joshua's leadership, twelve stones were taken from the middle of the riverbed. At which specific location did Joshua set up these stones as a permanent national monument?",
+      crs_q42: "In the narrative of the division of the kingdom of Israel, King Rehoboam rejected the advice of the elders and accepted the counsel of his peers. What was the exact metaphorical boast he made to the disgruntled northern tribes at Shechem?",
+      crs_q43: "Following David's census sin, which brought a severe pestilence upon Israel, the prophet Gad directed him to build an altar to the Lord. On whose specific threshing floor did David build this altar to halt the plague?",
+      crs_q44: "During King Josiah's extensive religious reforms in Judah, a long-lost copy of the Book of the Law was discovered in the house of the Lord. Who was the high priest who discovered this book and handed it over to Shaphan the scribe?",
+      crs_q45: "In the book of Amos, the prophet confronted the corrupt religious establishment at a specific royal sanctuary where he was explicitly ordered by the priest Amaziah to flee back to the land of Judah and stop prophesying. Where was this sanctuary?",
+      crs_q46: "In the Synoptic Gospels' account of the temptation of Jesus, when Satan urged Jesus to command stones to become bread, Jesus countered by quoting a specific scripture from the Old Testament. What was the exact text He cited?",
+      crs_q47: "During the Sanhedrin trial of Jesus, the High Priest charged Him with blasphemy and rent his clothes. Who was the specific officiating High Priest who presided over this trial?",
+      crs_q48: "In the Acts of the Apostles, following the intense persecution that arose after the martyrdom of Stephen, the believers were scattered. Who was the specific disciple that traveled down to the city of Samaria and initiated a highly successful evangelistic campaign there?",
+      crs_q49: "During the historic Jerusalem Council, a major theological consensus was reached regarding Gentile converts. The council issued a pastoral letter commanding them to abstain from four specific things. Which of the following is included in that explicit list?",
+      crs_q50: "In his theological treatise to the Galatians, Paul defends his apostolic authority by stating that after his dramatic conversion on the Damascus road, he did not immediately consult with flesh and blood, nor did he go to Jerusalem. Instead, he went away into which specific region?"
+    };
+    const crsAnswers = {
+      crs_q40: 'B', crs_q41: 'B', crs_q42: 'B', crs_q43: 'A', crs_q44: 'A', crs_q45: 'C', crs_q46: 'A', crs_q47: 'B', crs_q48: 'C', crs_q49: 'B', crs_q50: 'B'
+    };
+    const crsExplanations = {
+      crs_q40: 'Genesis 41:45 records Pharaoh naming Joseph Zaphenath-paneah, which is the second option.',
+      crs_q41: 'Joshua 4:20 states the twelve stones were set up at Gilgal.',
+      crs_q42: '1 Kings 12:10 contains Rehoboam\'s boast that his little finger shall be thicker than his father\'s loins.',
+      crs_q43: '2 Samuel 24:18–25 records David purchased Araunah\'s threshing floor and built the altar there.',
+      crs_q44: '2 Kings 22:8 names Hilkiah the high priest as the discoverer of the book of the law.',
+      crs_q45: 'Amos 7:10–13 depicts Amaziah confronting Amos at Bethel, the royal sanctuary.',
+      crs_q46: 'Matthew 4:4 quotes Deuteronomy 8:3: "Man shall not live by bread alone..."',
+      crs_q47: 'Matthew 26:57–68 identifies Caiaphas as the high priest presiding over the trial.',
+      crs_q48: 'Acts 8:5 records that Philip went to Samaria to preach after Stephen\'s martyrdom.',
+      crs_q49: 'Acts 15:29 lists abstain from things sacrificed to idols, from blood, from things strangled, and from sexual immorality.',
+      crs_q50: 'Galatians 1:17 explains Paul went into Arabia after his conversion before visiting Jerusalem.'
+    };
+    %>
+    <section>
+      <h3>Submitted Answers</h3>
+      <% for (const subject of Object.keys(logged)) { %>
+        <div class="history-section" data-subject="<%= subject %>">
+          <h4><%= subject.charAt(0).toUpperCase() + subject.slice(1) %></h4>
+          <% if (subject === 'english') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(englishQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= englishQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === correctAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === correctAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= correctAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= explanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'literature') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(literatureQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= literatureQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === literatureAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === literatureAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= literatureAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= literatureExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'government') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(governmentQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= governmentQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === governmentAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === governmentAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= governmentAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= governmentExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else if (subject === 'crs') { %>
+            <div class="review-container">
+              <% const answers = logged[subject] || {}; %>
+              <% Object.keys(crsQuestions).forEach((key, idx) => { %>
+                <% const answer = answers[key] || 'No answer'; %>
+                <article class="review-item" data-index="<%= idx %>">
+                  <div><strong>Question <%= idx + 1 %>:</strong> <%= crsQuestions[key] %></div>
+                  <div><strong>Your answer:</strong> <%= answer %></div>
+                  <div class="correctness <%= answer === crsAnswers[key] ? 'correct' : 'incorrect' %>">
+                    <%= answer === crsAnswers[key] ? 'Correct' : 'Incorrect' %>
+                  </div>
+                  <div class="correct-answer">Correct answer: <%= crsAnswers[key] %></div>
+                  <div class="explanation">Explanation: <%= crsExplanations[key] %></div>
+                </article>
+              <% }); %>
+              <div class="review-navigation">
+                <button type="button" class="prev-review" disabled>Previous</button>
+                <span class="review-counter"></span>
+                <button type="button" class="next-review">Next</button>
+              </div>
+            </div>
+          <% } else { %>
+            <pre><%= JSON.stringify(logged[subject], null, 2) %></pre>
+          <% } %>
+        </div>
+      <% } %>
+    </section>
+
+    <div class="history-action">
+      <a href="/" class="button">Back to Login</a>
+    </div>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.history-section').forEach(function(section) {
+        const items = section.querySelectorAll('.review-item');
+        if (!items.length) return;
+        let currentIndex = 0;
+        const prevBtn = section.querySelector('.prev-review');
+        const nextBtn = section.querySelector('.next-review');
+        const counter = section.querySelector('.review-counter');
+
+        function updateView() {
+          items.forEach(function(item, index) {
+            item.classList.toggle('active', index === currentIndex);
+          });
+          if (counter) {
+            counter.textContent = 'Correction ' + (currentIndex + 1) + ' of ' + items.length;
+          }
+          if (prevBtn) prevBtn.disabled = currentIndex === 0;
+          if (nextBtn) nextBtn.disabled = currentIndex === items.length - 1;
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () {
+            if (currentIndex > 0) {
+              currentIndex -= 1;
+              updateView();
+            }
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () {
+            if (currentIndex < items.length - 1) {
+              currentIndex += 1;
+              updateView();
+            }
+          });
+        }
+        updateView();
+      });
+    });
+  </script>
+</body>
+</html>
